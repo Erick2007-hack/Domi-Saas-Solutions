@@ -35,12 +35,10 @@ const firebaseConfig = {
   appId: "1:501673463888:web:c8f58eb6b8dcbbe261c155"
 };
 
-// App principal (sesión del usuario actual)
 const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);
 export const db = getFirestore(app);
 
-// App secundaria (para crear Gerentes, Cajeros o Domiciliarios sin cerrar tu sesión)
 const secondaryApp = initializeApp(firebaseConfig, "SecondaryApp");
 const secondaryAuth = getAuth(secondaryApp);
 
