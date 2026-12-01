@@ -1,18 +1,8 @@
-// =======================================================
-// UTILIDADES GENERALES - DOMI SAAS SOLUTIONS
-// =======================================================
-
 export const RATE_PER_KM = 2050;
 export const MIN_PRICE = 8000;
 export const COMMISSION_PER_ORDER = 1000;
 export const MANAGER_BLOCK_LIMIT = -5000;
 
-/**
- * Redondeo exacto:
- * Terminado en 300 o menos baja al mil anterior (8300 -> 8000)
- * Terminado en 301 o más sube al siguiente mil (8301 -> 9000)
- * Tarifa mínima obligatoria: $8.000
- */
 export function roundVillavoPrice(rawAmount) {
   const roundedInt = Math.round(Number(rawAmount) || 0);
   const baseThousand = Math.floor(roundedInt / 1000) * 1000;
@@ -47,7 +37,6 @@ export function escapeHTML(str) {
     .replace(/'/g, "&#39;");
 }
 
-// Manejo seguro de fechas Firestore
 export function toDateObj(ts) {
   if (!ts) return null;
   if (typeof ts.toDate === "function") return ts.toDate();
@@ -78,7 +67,6 @@ export function formatDateTime(ts) {
   return `${formatDate(d)} ${formatTime(d)}`;
 }
 
-// Rangos para Cortes (Noche, Semanal, Quincenal, Mensual)
 export function getPeriodRange(type, refDate = new Date()) {
   const now = new Date(refDate);
   const year = now.getFullYear();
@@ -92,7 +80,7 @@ export function getPeriodRange(type, refDate = new Date()) {
   }
 
   if (type === "week") {
-    const dayOfWeek = now.getDay(); // 0 Dom, 1 Lun...
+    const dayOfWeek = now.getDay();
     const diffToMonday = dayOfWeek === 0 ? -6 : 1 - dayOfWeek;
     const start = new Date(year, month, day + diffToMonday, 0, 0, 0, 0);
     const end = new Date(start.getFullYear(), start.getMonth(), start.getDate() + 6, 23, 59, 59, 999);
@@ -120,7 +108,6 @@ export function getPeriodRange(type, refDate = new Date()) {
   return { start: new Date(0), end: new Date(), label: "Histórico" };
 }
 
-// Notificaciones visuales y sonido sin archivos externos
 export function showToast(message, type = "info") {
   const container = document.getElementById("toast-container");
   if (!container) return;
@@ -156,12 +143,9 @@ export function playBeep() {
     gain.connect(ctx.destination);
     osc.start();
     osc.stop(ctx.currentTime + 0.18);
-  } catch (_) {
-    // Silenciar si el navegador requiere interacción previa
-  }
+  } catch (_) {}
 }
 
-// Modal reutilizable
 export function openModal(title, bodyHtml) {
   const modal = document.getElementById("modal-container");
   const modalTitle = document.getElementById("modal-title");
@@ -177,7 +161,6 @@ export function closeModal() {
   if (modal) modal.classList.add("hidden");
 }
 
-// Exportar tabla a Excel (.xlsx) con respaldo a CSV UTF-8
 export function exportTableToExcel(filename, sheetName, headers, rows) {
   if (!rows || rows.length === 0) {
     showToast("No hay datos en esta tabla para exportar.", "warning");
@@ -194,7 +177,6 @@ export function exportTableToExcel(filename, sheetName, headers, rows) {
     return;
   }
 
-  // Respaldo CSV compatible con Excel en español (BOM + punto y coma)
   const csvRows = [headers, ...rows].map((row) =>
     row.map((cell) => `"${String(cell ?? "").replace(/"/g, '""')}"`).join(";")
   );
@@ -249,4 +231,4 @@ export function printTableReport(title, subtitle, headers, rows, summaryHtml = "
     </html>
   `);
   win.document.close();
-    }
+}
