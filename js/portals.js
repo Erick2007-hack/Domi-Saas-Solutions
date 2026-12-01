@@ -18,19 +18,21 @@ export function evaluateZonePricing(pointA, pointB, kmPrice, zones = []) {
   const zA = zones.filter((z) => distKm(pointA.lat, pointA.lng, z.lat, z.lng) <= (z.radiusKm || 1));
   const zB = zones.filter((z) => distKm(pointB.lat, pointB.lng, z.lat, z.lng) <= (z.radiusKm || 1));
 
-  // 1. Si entra o sale de un Sector RURAL -> Tarifa fija del sector rural
+  // 1. Si toca un Sector Rural/Fijo -> Cobra el sector, pero si por km es mayor, usa km
   const rural = [...zA, ...zB].filter((z) => z.zoneType === "rural").sort((a, b) => (b.fixedPrice || 0) - (a.fixedPrice || 0));
   if (rural.length > 0) {
-    return { finalPrice: Math.max(8000, rural[0].fixedPrice), areaType: "Rural", zoneName: rural[0].name };
+    return { finalPrice: Math.max(8000, kmPrice, rural[0].fixedPrice), areaType: "Rural", zoneName: rural[0].name };
   }
 
-  // 2. Si A y B caen en el MISMO Sector URBANO (ej: Porvenir -> Jordán) -> Tarifa fija del sector
-  const sameUrban = zA.find((a) => a.zoneType === "urban" && zB.some((b) => b.id === a.id));
+  // 2. Si A y B caen en el MISMO Sector Urbano -> Tarifa fija del círculo más pequeño
+  const sameUrban = zA
+    .filter((a) => a.zoneType === "urban" && zB.some((b) => b.id === a.id))
+    .sort((a, b) => (a.radiusKm || 1) - (b.radiusKm || 1))[0];
   if (sameUrban) {
     return { finalPrice: Math.max(8000, sameUrban.fixedPrice), areaType: "Urbano", zoneName: sameUrban.name };
   }
 
-  // 3. Cruce entre sectores urbanos (ej: Porvenir -> La Esperanza) o fuera de círculos -> por ruta real
+  // 3. Cruce entre sectores urbanos o fuera de círculos -> por ruta real en km
   const anyUrban = zA.some((z) => z.zoneType === "urban") || zB.some((z) => z.zoneType === "urban");
   const hasUrban = zones.some((z) => z.zoneType === "urban");
   return { finalPrice: Math.max(8000, kmPrice), areaType: hasUrban && !anyUrban ? "Rural" : "Urbano", zoneName: "" };
