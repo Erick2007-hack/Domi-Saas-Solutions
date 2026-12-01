@@ -5,31 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>DOMI SAAS SOLUTIONS - Control de Domicilios</title>
 
-  <!-- Estilos propios -->
   <link rel="stylesheet" href="./css/styles.css" />
-
-  <!-- Mapas Leaflet (OpenStreetMap) -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-
-  <!-- Generador QR -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-
-  <!-- Exportación a Excel (.xlsx) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 </head>
 <body>
 
-  <!-- Overlay de carga -->
   <div id="loading-overlay" class="hidden">
     <div class="spinner"></div>
     <div id="loading-text">Cargando...</div>
   </div>
 
-  <!-- Notificaciones -->
   <div id="toast-container"></div>
 
-  <!-- Modal Global -->
   <div id="modal-container" class="hidden">
     <div class="modal-box">
       <div class="modal-header">
@@ -40,7 +30,6 @@
     </div>
   </div>
 
-  <!-- 1. PANTALLA LOGIN ÚNICO -->
   <section id="login-section" class="login-wrapper hidden">
     <div class="card login-card">
       <div style="text-align:center; margin-bottom:18px;">
@@ -62,7 +51,6 @@
     </div>
   </section>
 
-  <!-- 2. PORTAL QR DEL CLIENTE (Cuando abre con ?emp=ID) -->
   <section id="qr-section" class="hidden">
     <header class="topbar">
       <div class="brand">
@@ -74,7 +62,6 @@
     <main id="qr-content" class="container"></main>
   </section>
 
-  <!-- 3. PANEL INTERNO (Admin / Cajero / Gerente / Domiciliario) -->
   <section id="app-section" class="hidden">
     <header class="topbar">
       <div class="brand">
@@ -89,7 +76,6 @@
     <main id="app-content" class="container"></main>
   </section>
 
-  <!-- Arranque de la Aplicación -->
   <script type="module" src="./js/app.js"></script>
 </body>
 </html>
